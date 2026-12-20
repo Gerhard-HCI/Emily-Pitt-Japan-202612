@@ -434,7 +434,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Kyoto · December 2026<span class="hdr-ver" id="hdr-ver">v1</span></div>
+        <div class="hdr-dest">Kyoto · December 2026<span class="hdr-ver" id="hdr-ver">v2</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -522,11 +522,11 @@
 
 /* ═══════════════════════════════════════════════════════
    CONFIG — the whole UI renders from this block
-   Source: HCI Canvas for Emily PITT 2026/12 (Google Sheet: CANVAS · Confirmation · Diet, read 20 Dec 2026)
+   Source: HCI Canvas for Emily PITT 2026/12 (Google Sheet: CANVAS · Confirmation · Diet, re-read 20 Dec 2026 15:25) — the canvas is the master
    Single family: P = the Pitt family (booked through Jacqui Weidman, Smartflyer)
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v1',
+  version: 'v2',
   tripTitle: 'Kyoto in Winter',
   client: 'Emily Pitt',
   startDate: '2026-12-24',
@@ -568,21 +568,22 @@ var LEISURE = 'Your days are yours. The Discover tab has our Kyoto shortlist, an
 
 var DAYS = [
 
-  /* ── DAY 1 · Thu 24 Dec · Christmas Eve · Mundy (requested) ── */
+  /* ── DAY 1 · Thu 24 Dec · Christmas Eve · Restaurant muni ── */
   { date:'2026-12-24', dayNum:1, weekday:'Thursday, 24 December', mode:'solo', occasion:'Christmas Eve', feature:true,
     fam:{ P:{city:'Kyoto',hotel:'mitsui'} },
     headline:'Welcome to Kyoto',
-    notes:'Settle in at Hotel The Mitsui, a short walk from Nijo Castle. Christmas Eve is one of the busiest restaurant nights of the year in Japan and taxis are scarce, so ask the hotel to book your car to dinner in advance.',
+    notes:'Settle in at Hotel The Mitsui, a short walk from Nijo Castle. Christmas Eve is one of the busiest restaurant nights of the year in Japan and taxis are scarce, so ask the hotel to book your car to dinner at muni in advance.',
     stops:[
       { who:'B', time:'15:00', type:'hotel', badge:'Check-in', status:'logistics',
         title:'Check in · Hotel The Mitsui Kyoto', sub:'Five nights · Nijo',
         q:'Hotel The Mitsui Kyoto', addr:HOTELS.mitsui.addr,
         notes:'Built on the grounds of the old Mitsui family estate, with its 300-year-old Kajii-miya gate as the entrance and a garden of moss, stone and water at the centre. The thermal spa draws hot-spring water from beneath the hotel; a private soak after the journey is the right way to begin.' },
-      { who:'B', time:'Evening', type:'restaurant', badge:'Requested', status:'requested', featured:true,
-        title:'Mundy', sub:'Dinner · Wagyu · Kyoto',
-        facts:['Wagyu','5 covers','Christmas Eve'],
-        q:null, addr:null,
-        notes:'A wagyu dinner for all five of you on Christmas Eve. The request is with the restaurant; the time, the address and the details will appear here as soon as the table is confirmed.' }
+      { who:'B', time:'20:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
+        title:'Restaurant muni', sub:'Dinner · Yoshoku · Kiyamachi, Nakagyo',
+        facts:['Yoshoku & wagyu','5 guests · table','Booked under “Titt”'],
+        q:'Restaurant muni', addr:'176-3 Zaimoku-cho, Nakagyo-ku, Kyoto 604-8017',
+        notes:'A tiny, much-loved restaurant run by a chef and a very small team in a quiet street near the Kamo river, cooking yoshoku: the Western-style dishes Japan made its own. Expect beautifully fresh carpaccio (the sea bream comes from the chef’s family), grilled fish and wagyu, a crisp katsu with curry, and the house omurice crowned with wagyu, which is the dish people talk about afterwards. Relaxed, warm and fast-paced: a happy Christmas Eve dinner rather than a formal one. The restaurant has noted the nut allergy. Seating for five is snug: a table for four with a sofa for three and two chairs, one possibly at the head of the table. The booking is listed under “Titt”.',
+        alert:NOSCENT }
     ] },
 
   /* ── DAY 2 · Fri 25 Dec · Christmas Day · Tempura Tenyu ── */
@@ -597,23 +598,23 @@ var DAYS = [
         title:'Tempura Tenyu', sub:'Dinner · Tempura · Fuyacho, Nakagyo',
         facts:['Tempura omakase','5 seats at the counter','Course ¥275,000 for five, paid on the night'],
         q:'Ten You', addr:'299 Shimohakusan-cho, Nakagyo-ku, Kyoto 604-8085',
-        notes:'Tenyu is the tempura counter of Tawaraya, the three-centuries-old ryokan a few steps away on Fuyacho, and it carries the same quiet perfectionism. The batter is thin and dry, fried in light oil so that each piece tastes first of what is inside it: winter vegetables from Kyoto farms, prawns, white fish, and ingredients you would not expect in batter at all. The course closes with a small tendon (tempura over rice) and dessert. A counter of just a few seats, so you watch every piece leave the oil and reach you within seconds. Eat it straight away.',
+        notes:'Ten-you is the tempura restaurant of Tawaraya, one of Kyoto’s oldest traditional inns, with a history of more than 320 years. It opened near the inn on Fuyacho to give guests another way to experience Tawaraya’s cooking, and it stays close to the kaiseki tradition: seasonality, balance and the progression of individual courses. The evening menu pairs seasonal Japanese dishes with tempura fried in cottonseed oil, chosen for the lightness it gives the batter. Seafood and vegetables arrive in succession, contrasting in flavour and texture; tilefish wrapped in shiso leaf, noted by the Michelin Guide, shows how the kitchen adds aroma without overwhelming the main ingredient. The building was designed by a craftsman of traditional teahouses, with restrained lines and careful proportions. Your seats are at the ten-seat counter upstairs, with private rooms below; both floors look onto small gardens. A quiet setting, in Tawaraya’s understated spirit, for watching each piece leave the oil and reach you within seconds.',
         alert:FRAGRANCE }
     ] },
 
-  /* ── DAY 3 · Sat 26 Dec · Saryo Tesshin (2 pax) ── */
+  /* ── DAY 3 · Sat 26 Dec · VELROSIER ── */
   { date:'2026-12-26', dayNum:3, weekday:'Saturday, 26 December', mode:'solo', occasion:null, feature:true,
     fam:{ P:{city:'Kyoto',hotel:'mitsui'} },
-    headline:'Soba kaiseki around the corner',
-    notes:'Tonight’s table is for two of you; the others have a free evening, and we are happy to suggest somewhere nearby. From the 26th Kyoto turns towards New Year: the shops fill with mochi, kazari decorations and year-end food.',
+    headline:'Chinese cooking, reimagined',
+    notes:'From the 26th Kyoto turns towards New Year: the shops fill with mochi, kazari decorations and year-end food. Dinner tonight is near Shijo-Karasuma, a short taxi ride from the hotel.',
     stops:[
       { who:'B', time:'Day', type:'activity', badge:'At leisure', status:'pending',
         title:'Kyoto at your own pace', sub:'Free day', notes:LEISURE },
       { who:'B', time:'19:00', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
-        title:'Saryo Tesshin', sub:'Dinner · Soba kaiseki · Nakagyo',
-        facts:['Soba kaiseki','2 covers','A short walk from the hotel'],
-        q:'Saryo Tesshin', addr:'321-2 Shinnyodo-cho, Nakagyo-ku, Kyoto 604-0853',
-        notes:'A modern soba house that treats buckwheat as the thread of a whole meal rather than a single bowl. The course moves through small seasonal dishes before the noodles, which are cut in house and served in the restaurant’s own style (the rich, deeply savoury Daigo soba is the one regulars come back for), and it ends with buckwheat tea and a buckwheat sweet. Calm, carefully designed and only a few minutes on foot from the Mitsui. Seatings run to a schedule, so be on time.',
+        title:'VELROSIER', sub:'Dinner · Chinese gastronomy · Shimogyo',
+        facts:['Contemporary Chinese','5 guests · table','2F · Good Nature Station'],
+        q:'VELROSIER', addr:'Good Nature Station 2F, 318-6 Inari-cho, Shimogyo-ku, Kyoto 600-8031',
+        notes:'On the second floor of Good Nature Station, VELROSIER is the restaurant of chef-owner Yuji Iwasaki, who spent ten years in hotel Chinese kitchens before opening his own restaurant in Ashiya in 2014 and moving it to central Kyoto in December 2019. His Chinese cooking draws on French technique, Japanese ingredients and modern methods. He calls his philosophy one of addition rather than subtraction: instead of paring a dish back to one ingredient, he layers ingredients, aromas and textures into new flavours on a recognisably Chinese foundation. A signature noted by the Michelin Guide is foie gras between delicate, crisp wafers scented with Shaoxing rice wine, a nod to the Japanese confection monaka that brings China, Japan and France together in one bite. The kitchen also uses low-pressure cooking and liquid nitrogen to keep flavours intact. The mostly black, contemporary dining room is a deliberately understated backdrop to intricate plates.',
         alert:NOSCENT }
     ] },
 
@@ -621,29 +622,29 @@ var DAYS = [
   { date:'2026-12-27', dayNum:4, weekday:'Sunday, 27 December', mode:'solo', occasion:null, feature:true,
     fam:{ P:{city:'Kyoto',hotel:'mitsui'} },
     headline:'Sushi in Gion',
-    notes:'Sushi tonight for three of you. Gion is at its most atmospheric after dark; arrive a little early and walk Hanamikoji and the Shirakawa canal before dinner.',
+    notes:'Sushi tonight for three of you; the others have a free evening, and we are happy to suggest somewhere. Gion is at its most atmospheric after dark: arrive a little early and walk Hanamikoji and the Shirakawa canal before dinner.',
     stops:[
       { who:'B', time:'Day', type:'activity', badge:'At leisure', status:'pending',
         title:'Kyoto at your own pace', sub:'Free day', notes:LEISURE },
       { who:'B', time:'Evening', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
         title:'Gion Sushi Nakamura', sub:'Dinner · Sushi omakase · Gion',
-        facts:['Sushi omakase','3 covers','4th floor · Miyuki Building'],
+        facts:['Edomae sushi omakase','3 guests','4th floor · Miyuki Building'],
         q:'sushi nakamura gion', addr:'Miyuki Bldg 4F, 80-11 Sueyoshi-cho, Higashiyama-ku, Kyoto 605-0085',
-        notes:'A small, serious counter hidden on the top floor of an unremarkable Gion building: take the lift to the fourth floor. The chef works through a progression of fish and shellfish, light and precise, built to show off each ingredient rather than the sauce on it, and he is warm and generous with guests at the counter. Late December is prime season for winter yellowtail, tuna and crab. Your arrival time will be shown here once it is confirmed.',
+        notes:'In Sueyoshi-cho, close to Gion-Shijo Station, Gion Sushi Nakamura serves traditional Edomae sushi, the style that grew up in Tokyo. The chef came from French cooking and spent six years at the restaurant’s Tokyo parent; here he joins its techniques and traditions to seasonal seafood from Kyoto and the surrounding region, which gives the counter its own regional character. Particular care goes into the shari: Koshihikari rice from Uonuma in Niigata, seasoned with a balanced blend of three vinegars. The omakase leaves the selection and progression to the chef, usually small seasonal dishes before the nigiri, then miso soup and tamagoyaki, with seasonal sake chosen to match. The counter is a single piece of hinoki cypress, under high ceilings and large windows that make the room unusually open for a sushi-ya, and every piece is finished in front of you. Take the lift to the fourth floor. Your arrival time will be shown here once it is confirmed.',
         alert:FRAGRANCE }
     ] },
 
   /* ── DAY 5 · Mon 28 Dec · Kaiseki in a private room (being arranged) ── */
   { date:'2026-12-28', dayNum:5, weekday:'Monday, 28 December', mode:'solo', occasion:'Last night', feature:true,
     fam:{ P:{city:'Kyoto',hotel:'mitsui'} },
-    headline:'A farewell kaiseki',
+    headline:'A last day in Kyoto',
     notes:'Your last evening in Kyoto. From around 28 December many shops and restaurants begin closing for the New Year holiday, and Nishiki Market is at its busiest as the city shops for the New Year feast: go early.',
     stops:[
       { who:'B', time:'Day', type:'activity', badge:'At leisure', status:'pending',
         title:'Kyoto at your own pace', sub:'Free day', notes:LEISURE },
-      { who:'B', time:'19:00', type:'restaurant', badge:'Being arranged', status:'suggestion', featured:true,
-        title:'Kyoto kaiseki', sub:'Dinner · Kaiseki in a private room · 5 guests',
-        notes:'We are arranging a traditional Kyoto kaiseki in a private room for all five of you, by phone with the restaurant. The name, address and arrival time will appear here as soon as it is confirmed.' }
+      { who:'B', time:'Evening', type:'restaurant', badge:'Open', status:'pending',
+        title:'Dinner', sub:'Your last evening · open',
+        notes:'Nothing booked tonight. Some restaurants start closing for New Year from the 28th, so if you would like a table, tell us soon and we will find one.' }
     ] }
 ];
 
@@ -654,7 +655,8 @@ var DAYS = [
 var PLACE_IDS = {
   'Hotel The Mitsui Kyoto':'ChIJ_7QKsOsJAWARXSp7CEweg4A',
   'Ten You':'ChIJbxEd5ZEIAWARs40OYnwraJk',
-  'Saryo Tesshin':'ChIJJVQaOAAJAWARFOzotWVy8Bc',
+  'Restaurant muni':'ChIJqYLXG_wJAWARTjZ7b4u5Vzc',
+  'VELROSIER':'ChIJOYeOxBfzAGARX7Y1d6EOORI',
   'sushi nakamura gion':'ChIJo3MKQgAJAWARk-ugv00Ns-o',
   'Kyoto Station':'ChIJ7wKLka4IAWARCByidG5EGrY',
   'Kiyomizu-dera':'ChIJB_vchdMIAWARujTEUIZlr2I',
@@ -672,7 +674,8 @@ var PLACE_IDS = {
 var JA_DIR = {
   'Hotel The Mitsui Kyoto':{ name:'HOTEL THE MITSUI KYOTO', en:'Hotel The Mitsui Kyoto', addr:'〒604-0051 京都府京都市中京区二条油小路町284', tel:'+81754683100' },
   'Ten You':{ name:'点邑（俵屋の天ぷら）', en:'Tempura Tenyu', addr:'〒604-8085 京都府京都市中京区麩屋町通三条上ル下白山町299', tel:'+81752127778' },
-  'Saryo Tesshin':{ name:'SARYO TESSHIN', en:'Saryo Tesshin', addr:'〒604-0853 京都府京都市中京区真如堂町321-2', tel:'+81755852420' },
+  'Restaurant muni':{ name:'RESTAURANT MUNI', en:'Restaurant muni', addr:'〒604-8017 京都府京都市中京区材木町176-3', tel:'+81757548554' },
+  'VELROSIER':{ name:'VELROSIER（ヴェルロジエ）', en:'VELROSIER · 2nd floor', addr:'〒600-8031 京都府京都市下京区稲荷町318-6 GOOD NATURE STATION 2階', tel:'+81757446984' },
   'sushi nakamura gion':{ name:'SUSHI NAKAMURA GION', en:'Gion Sushi Nakamura · 4th floor', addr:'〒605-0085 京都府京都市東山区末吉町80-11 ミユキビル4階', tel:'+81757417361' },
   'Kyoto Station':{ name:'京都駅', en:'Kyoto Station', addr:'〒600-8216 京都府京都市下京区東塩小路釜殿町', tel:'' },
   'Kiyomizu-dera':{ name:'清水寺', en:'Kiyomizu-dera', addr:'〒605-0862 京都府京都市東山区清水1-294', tel:'' },
@@ -972,8 +975,7 @@ function renderItinerary(){
     +'<div class="booking-legend">'
     +'<span class="bl-item"><span class="bl-dot confirmed"></span>Confirmed</span>'
     +'<span class="bl-item"><span class="bl-dot requested"></span>Requested</span>'
-    +'<span class="bl-item"><span class="bl-dot suggestion"></span>Being arranged</span>'
-    +'<span class="bl-item"><span class="bl-dot pending"></span>At leisure</span>'
+    +'<span class="bl-item"><span class="bl-dot pending"></span>At leisure / open</span>'
     +'</div><div class="section-label"><span class="sec-num">3</span>Daily Itinerary</div>';
 
   var anyToday=days.some(function(d){return d.date===today;});
@@ -1288,7 +1290,7 @@ function renderUtilities(){
     +'<div class="util-card"><ul class="info-list">'
     +'<li><span class="info-emoji">🚕</span><div class="info-text"><strong>Show the driver</strong>The <strong>Taxi</strong> button on stops and on the hotel opens a full-screen card in Japanese: the name, the address and a line asking to be taken there. Hand your phone to the driver.</div></li>'
     +'<li><span class="info-emoji">🚖</span><div class="info-text"><strong>Taxis</strong>The rear door opens and closes by itself; stand clear. Cards are widely accepted; tipping is not. The GO app works well in Kyoto, and the hotel will always call a car for you. Five guests usually need two cars or a larger vehicle: ask the concierge.</div></li>'
-    +'<li><span class="info-emoji">🚶</span><div class="info-text"><strong>On foot</strong>Kyoto is a walking city. Nijo Castle, Nishiki Market and Saryo Tesshin are all within easy walking distance of Hotel The Mitsui.</div></li>'
+    +'<li><span class="info-emoji">🚶</span><div class="info-text"><strong>On foot</strong>Kyoto is a walking city. Nijo Castle and Nishiki Market are within easy walking distance of Hotel The Mitsui.</div></li>'
     +'<li><span class="info-emoji">📱</span><div class="info-text"><strong>Suica in Apple Wallet</strong>Wallet → + → Transit card → Suica. Works on trains, buses and at convenience stores.</div></li>'
     +'</ul></div>'
     +'<div class="section-label"><span class="sec-num">5</span>Quick Reference</div>'
@@ -1362,8 +1364,8 @@ function renderEmergency(){
 ═══════════════════════════════════════════════════════ */
 var HCIStatement=(function(){
   var BLOBS={
-    pitt:'EGT3cZLQHVSuGX4jx2bsYi49UkM776WPSAYbtC1iRtqcH9lnmhMf8aZd+zP0rKKom5O5GU2M29+dMARuHVvtsMg9GAttctefRMoRFM0wJiS/A2ov/rPZRQ5vTmZ9rYWOSXYlP689MJaqXt5lSHtJlmJ+H9+r+xQhqtCf0VYaQCVKxcdz9kT+/WIG7MMJLekAnqPebqsutdR5E0a16T9FosZFmRiTQJ29A3QnAHyfeiHl8h/DjRYmGplwqHooWZ8hD6dhKx9KLoBntVfBdMudFjs/nIDXaSQj0lphxy047stTlq+Jnl4ZQ/i33a/fs5vRD+FYiPfJR/aWgP2fBAVEuxhFHhnQzjxG4qkgJtQysmJT6kqulWwbamDFfnp+TxzmsZgIlH0V2UyaL55CM/v9mHbpwDAqPM/wSTKfOYX/XDtnl5DNCMHsiM+8WGBttLNg/+hFfrwyIiwHDSDU7L42jdlXHdrcAKLdU+vyoKCpgZ8irS6BNAug/iAy2U034sREhyXvwUGzHsAkYb1havVudP/S8urR9ROmaqpR0HyaszoThmW8EeG+Fb1veOxnm4SXX8drv6QCe22dJLDRuN0XlsETP1ptZxT4N6MR8SM3K2ruWjsC9U/L5L7TQAYl4OBNj+Ab8H1QwBmjSB+H5Ie/YH0R0OyomGyM3F4gdXVEqR5IKu+nCU5QmtePTz5GsR8vKqZ0tq6TP6B6n9tzG1aYto+xWbY/Xf3GdOTFMXRnPb21PGide1OmLbrxbomk0mTNQ+xzZflNXCwWBMNQJ50XHGSscpeWt3wXpQvIZNzMY8lXC3CFNIpn0+aEBhCGHkY4JkP4CddgAS8WNREixqmS8wbIGqpq9gIa8WQtFVt5hEZoTXkeJkm8tAwu7qo4P+JGJIIO8f5dufkA7OSxmD+M2/LwdXWGCGO/c67UFZU21IXAZURYWai91reafZSxV/3Fr3ggpXKkn2wdFtv7jcj9KcSjJrkxNNF+isPUkVU7vXrz+179x3FWzJVuWCTtKk4ZTmpBWihV+7TEUfOv2YV6QOcwtYlosgLMM1Nd4POcgK3PZfJ31IcWcWZwjvzToM1uU5Nrb1fxspsNvuduHnvcAqrbkdIT2A8aGTicsAQUIfUQrh6INpxWE04xR31oL47HoZOA/CjbnKlwPOShZr5dOFwyTPHhu3NQOnPJtXkiAl7r9Fq2iZ5XJV9Ix5VaAgMRK/BX0O1l1Htv3/ga69hgyk0UthjWQ2e/9/DWK7jJ4Y8AKlMDoI2Gi8ZrEh843AyLqP4l9K1c0DZZGmeYb9na1YAEdHUlQeU=',
-    staff:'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'
+    pitt:'euSrBKCwyfMBApPwpZ6r/t66HCbl9Ltl6xtyo8dIYxQp2Z4dY9OMqOekMi/CChn4vbR+y0fODOsT9YFeHDUWKopp8oj8H1LGGztYI5gCdHIgG+8WxT9pRybOIFiIRgSN4ZuVBTlFYaCIPQUwDdGV7JoyDVpFo4fRR867eeErhRb2V1TWlvqHr1sRAODgN77ShO+K9GFT+5EntoBVa+Io6N290k8fmULWMiknTiSbmZGpHl+UhTGN6brNmy58Hs9XSffs7oqteSKtvpFYYjqYkJOjGnjQkPCSCgs94jghSdKyjAwVv7vseZhNBM3gmM7KHwdoUdEwhLH+LFC779J58PeZHEAx9iZN0BUE+q/QdK4bRhrcE4y8zd21Sn+yS2li8S1HYeN0rWdKyJQCFLffhnkX7KhCW+U5TkJ1vRzuavf0lW5oPjqyw1juMvRLXUmSQscDGaHn1Hh5XhPo5IhafH0KWC3VMKPjRH8wW9+Za/SSCrX+JlFlKoQ3uE80hnY2vWy2NKzQXvl7MrT30kOHu4V7gE2BY9DvEUhApnyjTG1sWD9JA2HDIWzNrZLGzU/QH4E8zogEn8rJAlvdR30pj6TPVoRyFnSVzTs2JKBnz5n0OsM4d/zKrBGbYK+U63DgT9O8ten+kbgPCYkKST1ta1d6kHKLwU4c0sZWS0AxwBK4iBeqRJF/TwQW5S5FUNZxv+VS7OCzHKfmbvdm03UaWrTRpk2bjMBmMECepocW3RvMmU1NrLgn/ZAqOE2tFEF16hKca5ZQ2dPslFGG+UK7QeVdgAGokbfGUClVM7wCNj+SCQZNYq/p7GtEWkeoROk6kLqqh5RZOkZeVC55YGgJnhIhQH9NmO0qZtCxnKkqx/qjBU6ChbKMiQMp/RlbwetE3BEbRnSmDEk49t7EqnIn7FJbPHiTQVjMLFg/cXyClOAPjZq/+xovZtBy3iEW1Fcg/J2k6fm9QKDCRyU41LmIqcKbtBIQjMKE5bNxq4bgvTre2hg6TRMBzh9wQZOYg2CYKF/L7UqJf7ULcIlwbS9nbhRbPeI+DXlLXU7Q0obcyXHGkoBlPWRP0tDrlEh4H9z918ALt19HZPL+LTDHqJus0P6Ji5DJc3DVVKVxCtzVe8ntE117UehSdZWi',
+    staff:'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'
   };
   var ITER=250000, IDLE_MS=120000, idleTm=null, unlocked=false;
   function el(){return document.getElementById('tab-statement');}
