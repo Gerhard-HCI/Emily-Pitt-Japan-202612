@@ -434,7 +434,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Kyoto · December 2026<span class="hdr-ver" id="hdr-ver">v4</span></div>
+        <div class="hdr-dest">Kyoto · December 2026<span class="hdr-ver" id="hdr-ver">v5</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -526,7 +526,7 @@
    Single family: P = the Pitt family (booked through Jacqui Weidman, Smartflyer)
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v4',
+  version: 'v5',
   tripTitle: 'Kyoto in Winter',
   client: 'Emily Pitt',
   startDate: '2026-12-24',
@@ -637,14 +637,17 @@ var DAYS = [
   /* ── DAY 5 · Mon 28 Dec · Kaiseki in a private room (being arranged) ── */
   { date:'2026-12-28', dayNum:5, weekday:'Monday, 28 December', mode:'solo', occasion:'Last night', feature:true,
     fam:{ P:{city:'Kyoto',hotel:'mitsui'} },
-    headline:'A last day in Kyoto',
+    headline:'A farewell dinner by the river',
     notes:'Your last evening in Kyoto. From around 28 December many shops and restaurants begin closing for the New Year holiday, and Nishiki Market is at its busiest as the city shops for the New Year feast: go early.',
     stops:[
       { who:'B', time:'Day', type:'activity', badge:'At leisure', status:'pending',
         title:'Kyoto at your own pace', sub:'Free day', notes:LEISURE },
-      { who:'B', time:'Evening', type:'restaurant', badge:'Open', status:'pending',
-        title:'Dinner', sub:'Your last evening · open',
-        notes:'Nothing booked tonight. Some restaurants start closing for New Year from the 28th, so if you would like a table, tell us soon and we will find one.' }
+      { who:'B', time:'Evening', type:'restaurant', badge:'Requested', status:'requested', featured:true,
+        title:'Tempura Matsu', sub:'Dinner · Kaiseki & tempura · Umezu, on the Katsura River',
+        facts:['Kaiseki with tempura','Requested','About 25–30 minutes by car'],
+        q:'Tempura Matsu', addr:'21-26 Umezu Onawaba-cho, Ukyo-ku, Kyoto 615-0925',
+        notes:'Despite the name, Tempura Matsu is far more than a tempura counter: a family restaurant of around half a century on the banks of the Katsura River, west of the city, where the cooking has grown into a full seasonal kaiseki with tempura woven through it. The current chef trained in New York kitchens, including David Bouley’s, and it shows in a lighter, more inventive hand: striking ceramics, dishes served in bowls of ice, the freshest fish and exceptional rice, all with the river outside the window. A fitting last dinner in Kyoto, worth the drive out of the centre. The request is with the restaurant; the time will appear here once the table is confirmed.',
+        alert:FRAGRANCE }
     ] }
 ];
 
@@ -657,6 +660,7 @@ var PLACE_IDS = {
   'Ten You':'ChIJbxEd5ZEIAWARs40OYnwraJk',
   'Restaurant muni':'ChIJqYLXG_wJAWARTjZ7b4u5Vzc',
   'VELROSIER':'ChIJOYeOxBfzAGARX7Y1d6EOORI',
+  'Tempura Matsu':'ChIJqRkzLUcHAWARko9woHroyTI',
   'sushi nakamura gion':'ChIJo3MKQgAJAWARk-ugv00Ns-o',
   'Kyoto Station':'ChIJ7wKLka4IAWARCByidG5EGrY',
   'Kiyomizu-dera':'ChIJB_vchdMIAWARujTEUIZlr2I',
@@ -676,6 +680,7 @@ var JA_DIR = {
   'Ten You':{ name:'点邑（俵屋の天ぷら）', en:'Tempura Tenyu', addr:'〒604-8085 京都府京都市中京区麩屋町通三条上ル下白山町299', tel:'+81752127778' },
   'Restaurant muni':{ name:'RESTAURANT MUNI', en:'Restaurant muni', addr:'〒604-8017 京都府京都市中京区材木町176-3', tel:'+81757548554' },
   'VELROSIER':{ name:'VELROSIER（ヴェルロジエ）', en:'VELROSIER · 2nd floor', addr:'〒600-8031 京都府京都市下京区稲荷町318-6 GOOD NATURE STATION 2階', tel:'+81757446984' },
+  'Tempura Matsu':{ name:'天ぷら松', en:'Tempura Matsu', addr:'〒615-0925 京都府京都市右京区梅津大縄場町21-26', tel:'+81758819190' },
   'sushi nakamura gion':{ name:'祇園 鮨 なかむら', en:'Gion Sushi Nakamura · 4th floor', addr:'〒605-0085 京都府京都市東山区末吉町80-11 ミユキビル4階', tel:'+81757417361' },
   'Kyoto Station':{ name:'京都駅', en:'Kyoto Station', addr:'〒600-8216 京都府京都市下京区東塩小路釜殿町', tel:'' },
   'Kiyomizu-dera':{ name:'清水寺', en:'Kiyomizu-dera', addr:'〒605-0862 京都府京都市東山区清水1-294', tel:'' },
@@ -1364,8 +1369,8 @@ function renderEmergency(){
 ═══════════════════════════════════════════════════════ */
 var HCIStatement=(function(){
   var BLOBS={
-    pitt:'NeXwaPPRgH6xzkmAGW5rJFg8fHfg0cL8JL0uzOQ6MsIelEXlzqSUu2a2CcoG6dOsRRy6AvorwxIWj9lUgin5/rrB3D6OF21r4sEMqFH6oi2CZn7GyHDPZg2q8g3iulGxA2t9jHFPyX1doQwvb+bdNsku/KS/fNafVLCyuW7+ER2awPxgVfgETlO2IFniwz0HpLVmHrkgRMWPrAuUulE603YHySc1NJF1x0SofFy7qr/ZNpGFZUi6sAsAWbZMPF910/bp2j4XMpFXDtvoe1q6kVLMRGxbmHrOoNu2EAdwRg09lYMpOAWev/LxsFb3KqwroOZdH975RYndO97oyXV0xpwEhehLKSpoBpsxfmWtuMqiDse2arW1QLKY9O9g4giCjUePe57Nw4d7dWvEZB6EgpzbV6A5C8c7jTmAXq9TpscHAZSLrGlgeiCVC5I8wKT8nek7fB+H24rs9xEcoj7arlP3QkHdjteCwWkP0tGnK/2/b48/9LHS/pels97kdXcbiOa8BQaFF3nu7edjBrRo/IWq8cypvToaNuETE9e2iKeNgHtvKVHYYoTVWUhLJQpiGWRTpq7q74NhrewX4YE/8ZkBC6+vHvlXiGt5PEzRrnpl1QTVySmI0r33pJYsJsoyYA/s8m2Cz9k/AJXjDCpc2iciadoMc+7vLU//3B3fk9/rAEA+EogOxi5bxoyi6srhq0gZyFVmi/R9xSVGNzeLL+a/F270t+N6W/CL+PMbD6TqSVjGYeCOq7PfUK4Xk9x/EdLOKLS1JYA5WoGZkUtdmgdLRGDUSeryWUyYyHx5jf1Izrc9zXhRpMZRP+Ej0e3AvmDml6iSeAgwHQgZ1hFpyBjOJO27dfdQrpvu6G7lrGFrYg3E4YTbzOZ8INOdt1lMHGkKSosIaHW5X/m3uvct9oQET5KUKy71ItGoVm9h6oZVCwnehiGzGs+ijXqEYzivRrrpM+FUhBwEGyK8KTzD9FB5ZczxKRvu+i8y5W1AbnCVXzJh0GKs3RMDEdY57feYdb5hU9CUbKDBzlAQwqVLGHP5ecjLxB7+MeNfpjR/HYfTZfmhq2GU7tNoAErC0ev0XzxzH2qKbYa3xqSnwRDRVLf+W+4nU8OB3SqmYGfqE4SK/I+BIptbeD1jm40QwhOgQ7/7',
-    staff:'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'
+    pitt:'l03MYjATToa233LzqLY1U9cYQpc2RFQKZP8kfBN/FInGi9AUdpseFX+4w6Pfu9E0axCwudqc+LSGvxH8pp40qH5aQYMsJpvrYq7mZgD8UprkB8W0uDi8R+4YUxeYhTeoGt6fGFc/G5OZIephbErqOGKHufHvCNxL+CIr8Q6OOyfT1guRvW2YQ1iNi5n7p3rYvotDt/vxHNDZPP+/QfTDBPrqOwRiW9EeW/nObiDvxbBo86fkIBsxEK+pKDQXkgv/m2v4IbdhLV+N8yledwt/MHqR2c9Tj5b2YKj8VY+esP+w1n+JaQBfyA7jcTHXegjq4jaxktQ+bZYPNuva//rSTp2D0rme/8Gs6yGIuoB4Yq6kFv9spOhVgmoF0eu+vGvvNmvZMKwKf8K54F6R2xLcR4jfq3A2FcoQLg2Hqm9LysrKGFA+TS7o6Flq0ir7IepYWHmfnUkiAAi3g6CW8MzilY8BLwrVCDIqMHz0jEwAkrpLy9fnq/CxoyzXWTRIcxQaosfedZ0l56Y5ckpCuziT/QcPXVMazWA8bR3Afy+RgDUzqv0CtD0FWe/lUs2jit+vPQHpOJ+xs00eH5XYV0NDePSDIJVe3mKS8kt//aKxEIkiEZA9WO9Z62RZwZdjTE2GR3nO6cvh17iLzXlxrPn7NDG1pVmW1v9bfDZ0iirogX0FWL3x2LLjQMSREfX5Db3Ja3p6nDueavPP91OHl3J3hmsHZ1WWLIcTbBb4Q4oeI7/i/3AbhTUrmoiBaEp/hQFMV5ZazjdAs6lqHJr/Yl9JmgayQ39EUnERDp2rEwTdm171U5hwD1gLuQDap/hivwSFPw/i4oRSx+vHW8MYdAXQPucnCg6ct0XOMEuVshF1onGslKY4BdTKjfd1FODmRsdxrK/M67VK4GEJpmIYwelyjYLXoyn3priae/kMbsIIIhAH3pv7PYyPH6DrhI4VPZ6O2cPBos+WIRBnqPHf6uac2Gu1KiI+t5jlwTTKEMIJ+vz6GBmPldYMXPnU7hwD9MYv19laZgeOl+Cvsa84uhkaAeRHlTffuiT74b8lw3COXfmUDgBpFdi7JZ1Z7hXAnbvChtgPktxW+sDlz2qXWSR4Li5cjXBm3JzAhfHIfOyE5z9jvaeVhn497qX9SgNdzliaUQa/3R/bk3f1HKjTxruEiZYS0vL2A1AGANAy2Jamt6IIKs8Mf7QpBtj4V0qFkW1EwTirU7nSvDYpL/vvRL+kcoabSBDqgTQfDuBuse77JdXP+JQ0JOrtSGTrf6wJfTz6U5DPFoUT08M=',
+    staff:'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'
   };
   var ITER=250000, IDLE_MS=120000, idleTm=null, unlocked=false;
   function el(){return document.getElementById('tab-statement');}
