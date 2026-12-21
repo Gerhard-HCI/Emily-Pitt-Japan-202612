@@ -396,7 +396,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Kyoto · December 2026<span class="hdr-ver" id="hdr-ver">v9</span></div>
+        <div class="hdr-dest">Kyoto · December 2026<span class="hdr-ver" id="hdr-ver">v12</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -486,7 +486,7 @@
    Single family: P = the Pitt family (booked through Jacqui Weidman, Smartflyer)
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v11',
+  version: 'v12',
   tripTitle: 'Kyoto in Winter',
   client: 'Emily Pitt',
   startDate: '2026-12-24',
@@ -542,7 +542,7 @@ var DAYS = [
         title:'Restaurant muni', sub:'Dinner · Wagyu beef & yoshoku · Kiyamachi, Nakagyo',
         facts:['Charcoal-grilled Wagyu beef','5 guests · table','Booked under Pitt'],
         q:'Restaurant muni', addr:'176-3 Zaimoku-cho, Nakagyo-ku, Kyoto 604-8017',
-        notes:'Your beef night. A tiny, much-loved restaurant in a quiet street near the Kamo river, where Wagyu beef is the heart of the menu: Japanese Wagyu, the beef the West often calls Kobe, grilled over charcoal and served by weight so the table can share several cuts. Around it the kitchen cooks Wagyu beef in every form, from a seared tataki and a crisp Wagyu katsu to a slow-cooked Wagyu stew and the house omurice crowned with Wagyu steak, the dish people talk about afterwards. It is yoshoku at heart, the Western-style cooking Japan made its own, so there is also beautifully fresh carpaccio (the sea bream comes from the chef’s family) and grilled fish for anyone who wants a break from beef. Relaxed, warm and fast-paced: a happy Christmas Eve dinner rather than a formal one. The restaurant has noted the nut allergy. Seating for five is snug: a table for four with a sofa for three and two chairs, one possibly at the head of the table. The table is booked under Pitt.',
+        notes:'Your beef night. A tiny, much-loved restaurant in a quiet street near the Kamo river, where Wagyu beef is the heart of the menu: Japanese Wagyu, the beef the West often calls Kobe, grilled over charcoal and served by weight so the table can share several cuts. Around it the kitchen cooks Wagyu beef in every form, from a seared tataki and a crisp Wagyu katsu to a slow-cooked Wagyu stew and the house omurice crowned with Wagyu steak, the dish people talk about afterwards. It is yoshoku at heart, the Western-style cooking Japan made its own, so there is also beautifully fresh carpaccio (the sea bream comes from the chef’s family) and grilled fish for anyone who wants a break from beef. Relaxed, warm and fast-paced: a happy Christmas Eve dinner rather than a formal one. Seating for five is snug: a table for four with a sofa for three and two chairs, one possibly at the head of the table. The table is booked under Pitt.',
         alert:NOSCENT }
     ] },
 
@@ -672,16 +672,20 @@ window.closeTaxi=function(){
 
 /* ══════════════ DIETARY (from canvas Diet tab, Jacqui 19 Dec) ══════════════ */
 var DIET = {
-  P:{ summary:'One mild allergy in the family. Other preferences and aversions have not been provided yet.',
-      all:'Son: nuts, a mild allergy. Small traces and shared kitchen equipment are fine.',
-      people:[],
-      note:'Please complete the short questionnaire, one per guest, so we can confirm anything else with each kitchen before you sit down.',
+  P:{ summary:'Two allergies in the family: Emily (peanuts, tree nuts and sesame) and your son (nuts, mild).',
+      all:'For every meal: no peanuts, tree nuts or sesame for Emily; no nuts for your son.',
+      people:[
+        ['Emily Pitt','Peanuts, tree nuts and sesame, including sesame oil. A reaction only if eaten, not from contact. Please keep cross-contamination to a minimum where possible. No other restrictions.'],
+        ['Son','Nuts, a mild allergy. Small traces and shared kitchen equipment are fine.']
+      ],
+      note:'Not yet received for the rest of the family: please complete the short questionnaire, one per guest, so we can confirm everything with each kitchen before you sit down.',
       ja:{
         all:[],
         people:[
+          ['エミリー・ピット','Emily Pitt',['ピーナッツ','ナッツ類（木の実）','ごま・ごま油'],'召し上がった場合のみ反応が出ます（接触では反応しません）。可能な範囲で混入を避けていただけますと幸いです。'],
           ['ご子息','Son',['ナッツ類（軽度のアレルギー）'],'微量の混入や調理器具の共用は問題ありません。']
         ],
-        notes:['その他の苦手な食材は、現在確認中です。']
+        notes:['その他のご家族の食事制限は、現在確認中です。']
       } }
 };
 
@@ -1015,7 +1019,7 @@ window.showChef=function(fk){
     +(j.all.length?'<div class="dc-jp dc-sec">全員、以下は召し上がれません</div>'+li(j.all):'');
   j.people.forEach(function(p){
     h+='<div class="dc-person"><div class="dc-jp dc-name">'+esc(p[0])+'様<small>'+esc(p[1])+'</small></div>'
-      +(p[2].length?'<div class="dc-jp dc-plus">上記に加えて：</div>'+li(p[2]):'')
+      +(p[2].length?(j.all.length?'<div class="dc-jp dc-plus">上記に加えて：</div>':'')+li(p[2]):'')
       +(p[3]?'<div class="dc-jp dc-note">'+esc(p[3])+'</div>':'')+'</div>';
   });
   h+='<div class="dc-foot">'+j.notes.map(function(n){return '<div class="dc-jp dc-note">'+esc(n)+'</div>';}).join('')
