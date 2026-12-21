@@ -283,6 +283,9 @@
 .dc-note{font-size:16px;line-height:1.55;margin-top:4px}
 .dc-foot{border-top:2px solid #000000;margin-top:16px;padding-top:12px}
 .dc-thanks{font-size:18px;text-align:center;margin-top:12px}
+.dc-en{display:block;font-family:'Jost','DM Sans',-apple-system,sans-serif;font-size:13px;font-weight:400;font-style:normal;line-height:1.45;color:#55607A;margin-top:2px;letter-spacing:0}
+.dc-h .dc-en{font-size:12px;font-style:italic;margin-top:6px}
+.dt-intro{font-size:13px;color:#2A3450;line-height:1.6;margin:0 2px 10px}
 /* Dining etiquette v2 additions (dn-*) */
 .dn-intro{font-size:12.5px;color:#55607A;line-height:1.55;margin:-2px 2px 10px;font-style:italic}
 .dn-chop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
@@ -396,7 +399,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Kyoto · December 2026<span class="hdr-ver" id="hdr-ver">v12</span></div>
+        <div class="hdr-dest">Kyoto · December 2026<span class="hdr-ver" id="hdr-ver">v13</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -417,6 +420,7 @@
     <button class="tab-btn active" data-tab="itinerary">Itinerary</button>
     <button class="tab-btn" data-tab="tables">Tables</button>
     <button class="tab-btn" data-tab="dining">Dining Etiquette</button>
+    <button class="tab-btn" data-tab="dietary">Dietary</button>
     <button class="tab-btn" data-tab="discover">Discover</button>
     <button class="tab-btn" data-tab="utilities">Utilities</button>
     <button class="tab-btn" data-tab="emergency">Emergency</button>
@@ -427,6 +431,7 @@
   <section id="tab-itinerary" class="tab-panel active" aria-label="Itinerary" style="background-color:#FAF8F4"></section>
   <section id="tab-tables"    class="tab-panel" aria-label="Reservations" style="background-color:#FAF8F4"></section>
   <section id="tab-dining"    class="tab-panel" aria-label="Dining etiquette" style="background-color:#FAF8F4"></section>
+  <section id="tab-dietary"   class="tab-panel" aria-label="Dietary" style="background-color:#FAF8F4"></section>
   <section id="tab-discover"  class="tab-panel" aria-label="Discover" style="background-color:#FAF8F4"></section>
   <section id="tab-utilities" class="tab-panel" aria-label="Utilities" style="background-color:#FAF8F4"></section>
   <section id="tab-emergency" class="tab-panel" aria-label="Emergency" style="background-color:#FAF8F4"></section>
@@ -486,7 +491,7 @@
    Single family: P = the Pitt family (booked through Jacqui Weidman, Smartflyer)
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v12',
+  version: 'v13',
   tripTitle: 'Kyoto in Winter',
   client: 'Emily Pitt',
   startDate: '2026-12-24',
@@ -682,10 +687,13 @@ var DIET = {
       ja:{
         all:[],
         people:[
-          ['エミリー・ピット','Emily Pitt',['ピーナッツ','ナッツ類（木の実）','ごま・ごま油'],'召し上がった場合のみ反応が出ます（接触では反応しません）。可能な範囲で混入を避けていただけますと幸いです。'],
-          ['ご子息','Son',['ナッツ類（軽度のアレルギー）'],'微量の混入や調理器具の共用は問題ありません。']
+          ['エミリー・ピット','Emily Pitt',['ピーナッツ','ナッツ類（木の実）','ごま・ごま油'],'召し上がった場合のみ反応が出ます（接触では反応しません）。可能な範囲で混入を避けていただけますと幸いです。',
+            ['Peanuts','Tree nuts','Sesame and sesame oil'],'A reaction only if eaten, not from contact. Please keep cross-contamination to a minimum where possible.'],
+          ['ご子息','Son',['ナッツ類（軽度のアレルギー）'],'微量の混入や調理器具の共用は問題ありません。',
+            ['Nuts (a mild allergy)'],'Small traces and shared kitchen equipment are fine.']
         ],
-        notes:['その他のご家族の食事制限は、現在確認中です。']
+        notes:['その他のご家族の食事制限は、現在確認中です。'],
+        notesEn:['Dietary details for the rest of the family are still being confirmed.']
       } }
 };
 
@@ -1011,19 +1019,24 @@ function chefBtns(){
     return '<button type="button" class="dc-btn" onclick="showChef(\''+fk+'\')">🍽️ Show the chef'+(VIEW==='B'?' · '+esc(CONFIG.families[fk].name):'')+'</button>';
   }).join('');
 }
-window.showChef=function(fk){
-  var d=DIET[fk], j=d&&d.ja; if(!j)return;
-  var li=function(a){return '<ul class="dc-list dc-jp">'+a.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';};
-  var h='<div class="dc-card"><div class="dc-jp dc-h">お客様の食事制限について</div>'
-    +'<div class="dc-sub">Our dietary requirements · '+esc(CONFIG.families[fk].name)+'</div>'
-    +(j.all.length?'<div class="dc-jp dc-sec">全員、以下は召し上がれません</div>'+li(j.all):'');
+function chefCard(fk,en){
+  var d=DIET[fk], j=d&&d.ja; if(!j)return '';
+  var E=function(t){return (en&&t)?'<span class="dc-en">'+esc(t)+'</span>':'';};
+  var li=function(a,ea){return '<ul class="dc-list dc-jp">'+a.map(function(x,i){return '<li>'+esc(x)+E(ea&&ea[i])+'</li>';}).join('')+'</ul>';};
+  var h='<div class="dc-card"><div class="dc-jp dc-h">お客様の食事制限について'+E('Our dietary requirements · '+CONFIG.families[fk].name)+'</div>'
+    +(en?'':'<div class="dc-sub">Our dietary requirements · '+esc(CONFIG.families[fk].name)+'</div>')
+    +(j.all.length?'<div class="dc-jp dc-sec">全員、以下は召し上がれません'+E('No one in our party can eat')+'</div>'+li(j.all,j.allEn):'');
   j.people.forEach(function(p){
     h+='<div class="dc-person"><div class="dc-jp dc-name">'+esc(p[0])+'様<small>'+esc(p[1])+'</small></div>'
-      +(p[2].length?(j.all.length?'<div class="dc-jp dc-plus">上記に加えて：</div>':'')+li(p[2]):'')
-      +(p[3]?'<div class="dc-jp dc-note">'+esc(p[3])+'</div>':'')+'</div>';
+      +(p[2].length?(j.all.length?'<div class="dc-jp dc-plus">上記に加えて：'+E('In addition to the above:')+'</div>':'')+li(p[2],p[4]):'')
+      +(p[3]?'<div class="dc-jp dc-note">'+esc(p[3])+E(p[5])+'</div>':'')+'</div>';
   });
-  h+='<div class="dc-foot">'+j.notes.map(function(n){return '<div class="dc-jp dc-note">'+esc(n)+'</div>';}).join('')
-    +'<div class="dc-jp dc-thanks">どうぞよろしくお願いいたします。</div></div></div>';
+  h+='<div class="dc-foot">'+j.notes.map(function(n,i){return '<div class="dc-jp dc-note">'+esc(n)+E(j.notesEn&&j.notesEn[i])+'</div>';}).join('')
+    +'<div class="dc-jp dc-thanks">どうぞよろしくお願いいたします。'+E('Thank you very much for your help.')+'</div></div></div>';
+  return h;
+}
+window.showChef=function(fk){
+  var h=chefCard(fk,false); if(!h)return;
   document.getElementById('chef-body').innerHTML=h;
   document.getElementById('chef-modal').classList.add('active');
   document.body.style.overflow='hidden';
@@ -1218,6 +1231,17 @@ function renderDiscover(){
   el.querySelectorAll('.disc-switch button').forEach(function(b){b.addEventListener('click',function(){discCity=b.getAttribute('data-city');renderDiscover();});});
 }
 
+/* ══════════════ RENDER: DIETARY TAB (English + Japanese chef card) ══════════════ */
+function renderDietary(){
+  var fk=VIEW;
+  var h='<div class="trip-banner"><div class="trip-banner-kana">Allergies &amp; preferences</div><h2>Dietary</h2><div class="banner-dates">What we share with every kitchen</div></div>'
+    +'<div class="section-label"><span class="sec-num">1</span>In English</div>'+dietCard(fk)
+    +'<div class="section-label"><span class="sec-num">2</span>Show the chef</div>'
+    +'<p class="dt-intro">Every restaurant is told in advance. If you are ever unsure at the table, hand your phone to the chef: Japanese first, with the English under each line.</p>'
+    +chefCard(fk,true);
+  document.getElementById('tab-dietary').innerHTML=h;
+}
+
 /* ══════════════ RENDER: UTILITIES ══════════════ */
 var fxCur='USD';
 function dietCard(fk){
@@ -1340,7 +1364,7 @@ document.querySelector('.tab-nav').addEventListener('click',function(e){
 function fixHeaderOffset(){var h=document.getElementById('app-header'),m=document.getElementById('main-content');if(h&&m)m.style.paddingTop=h.offsetHeight+'px';}
 function renderAll(){
   safe(renderHeader,'Header');
-  safe(renderItinerary,'Itinerary');safe(renderTables,'Tables');safe(renderDining,'Dining');safe(renderDiscover,'Discover');
+  safe(renderItinerary,'Itinerary');safe(renderTables,'Tables');safe(renderDining,'Dining');safe(renderDietary,'Dietary');safe(renderDiscover,'Discover');
   safe(renderUtilities,'Utilities');safe(renderEmergency,'Emergency');
   safe(tickClock,'Clock');
   fixHeaderOffset();
